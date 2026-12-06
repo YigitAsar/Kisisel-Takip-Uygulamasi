@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: kisisel_takip_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_User:?DB_User tanimlanmali}
+      POSTGRES_PASSWORD: ${DB_Password:?DB_Password tanimlanmali}
+      POSTGRES_DB: ${DB_Name:?DB_Name tanimlanmali}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
