@@ -13,3 +13,9 @@ services:
       - postgres_data:/var/lib/postgresql/data
 volumes:
   postgres_data:
+
+healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_User} -d ${DB_Name}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
