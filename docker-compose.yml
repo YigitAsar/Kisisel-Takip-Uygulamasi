@@ -4,15 +4,15 @@ services:
     container_name: kisisel_takip_db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${DB_User:?DB_User tanimlanmali}
-      POSTGRES_PASSWORD: ${DB_Password:?DB_Password tanimlanmali}
-      POSTGRES_DB: ${DB_Name:?DB_Name tanimlanmali}
+      POSTGRES_USER: ${DB_USER:?DB_USER tanimlanmali}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD tanimlanmali}
+      POSTGRES_DB: ${DB_NAME:?DB_NAME tanimlanmali}
     ports:
       - "${DB_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_User} -d ${DB_Name}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
       timeout: 5s
       retries: 5
